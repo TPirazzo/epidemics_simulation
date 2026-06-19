@@ -1,0 +1,238 @@
+\documentclass[aspectratio=43]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+
+
+%import the theme and packages for the code blocks
+\input{code_blocks_theme.tex}
+
+% Use Unipd as theme, with options:
+% - pageofpages: define the separation symbol of the footer page of pages (e.g.: of, di, /, default: of)
+% - logo: position another logo near the Unipd logo in the title page (e.g. department logo), passing the second logo path as option 
+% Use the environment lastframe to add the endframe text
+\usetheme[pageofpages=of]{Unipd}
+
+\title{Modeling epidemic spreading \\ on multy-layer networks\\}
+\subtitle{Project presentation}
+\author[]{Pirazzo Tommaso}
+
+\date{\today}
+
+
+\begin{document}
+
+% Make the title page
+\frame{\titlepage}
+
+%--------------------------------------------------------------- project part
+\section{Introduction}
+
+\begin{frame}{Model idea}
+	\begin{center}
+		\emph{How to model epidemics spreading on different communities represented by partially connected networks?}  
+	\end{center}
+	
+	
+	\begin{columns} 
+		\column{0.5\textwidth} 
+			\centering
+			\includegraphics[width=0.8\textwidth]{images/question_mark.jpg}
+		\column{0.5\textwidth} 	
+		EXAMPLE: hospitalized people and all the other people in the society. How the spreading of a disease in the common population affect the spreading of the same disease in the hospital?
+		\end{columns}	
+\end{frame}
+
+
+%----------------------------------------------------------------------------------------------------
+\section{Model}
+
+% Model the spreading of the disease in the society with SIS and DegreeBasedMeanField approximation
+% Model the spreading of the disease in the hospital with SIS and pair-approximated approach + interactions with society
+	
+\begin{frame}{Gene Length Distributions}
+\begin{center}
+	\pause
+	Increasing cellular complexity 
+	
+	\pause
+	\vspace{1pt}
+	\(\Downarrow\)
+	\vspace{1pt}\\
+	More sophisticated mechanisms of gene regulation
+	
+	\pause
+	\vspace{1pt}
+	\(\Downarrow\)
+	\vspace{1pt}\\
+	Protein-coding gene length distributions
+	
+	
+	\begin{columns}
+		\column{0.5\textwidth}
+		\pause
+		\includegraphics[width=1.1\textwidth]{images/length_distribution.png}
+		\column{0.5\textwidth}
+		\pause	
+		\begin{align*} 
+			L_g & \sim logNormal \\ 
+			L_p & \sim  logNormal 
+		\end{align*}
+		\pause
+		\centering
+		Lognormal distributions,
+		as a consequence of the CLT, are
+		a typical outcome of multiplicative processes!
+	\end{columns}
+\end{center}	
+\end{frame}
+
+
+% Model----------------------------------------------------------------------------------------------
+\begin{frame}{Multiplicative Stochastic Model}
+	
+\begin{enumerate}
+	\pause
+	\item We initialise $N$ genes with initial lengths $L_i(0)$, where $i = 1, 2, . . . , N$ ;
+	\pause
+	\item At each iteration of the algorithm, denoted as $s = 1, 2, . . .$, one gene $k$ is randomly selected, and its length $L_k(s - 1)$
+	is multiplied by a random number $\zeta \in [z_1 , z_2 ]$ generated from a probability density function $f_(\zeta)$. The lengths of the
+	remaining $N - 1$ genes remain unchanged: $L_i(s) = L_i(s - 1), i \neq k$;
+\end{enumerate}
+
+% time scaling: P(choose the i-th gene)	= 1/N => on average each gene is update once every N steps
+\pause
+\begin{equation*}
+	t \equiv s/N = 1,2,3,...
+\end{equation*}
+
+\pause
+\begin{equation*}
+	L(t) = \zeta_t \cdot L(t-1) = L(0) \cdot \prod_{n=1}^{t} \zeta_n
+\end{equation*}
+
+% taking the log both sides...
+\pause
+\begin{equation*}
+	pdf(L(t)) = \frac{1}{L(t) \sigma(t) \sqrt{2\pi}} exp[-\frac{(log(L(t))-\mu(t))^2}{2\sigma^2(t)}]\
+\end{equation*}
+
+\pause
+\begin{equation*}
+	\mu(t) = Mean[log(L(t))] \hspace{20 pt} \sigma^2(t) = Var[log(L(t))]
+\end{equation*}
+
+\end{frame}
+
+% mean gene length growth---------------------------------------------------------------------------
+\begin{frame}{Multiplicative Stochastic Model}
+	
+	\begin{enumerate}
+		\pause
+		\item We initialise $N$ genes with initial lengths $L_i(0)$, where $i = 1, 2, . . . , N$ ;
+		\pause
+		\item At each iteration of the algorithm, denoted as $s = 1, 2, . . .$, one gene $k$ is randomly selected, and its length $L_k(s - 1)$
+		is multiplied by a random number $\zeta \in [z_1 , z_2 ]$ generated from a probability density function $f_(\zeta)$. The lengths of the
+		remaining $N - 1$ genes remain unchanged: $L_i(s) = L_i(s - 1), i \neq k$;
+	\end{enumerate}
+	
+	% time scaling: P(choose the i-th gene)	= 1/N => on average each gene is update once every N steps
+	\pause
+	\begin{equation*}
+		t \equiv s/N = 1,2,3,...
+	\end{equation*}
+	
+	\pause
+	\begin{equation*}
+		L(t) = \zeta_t \cdot L(t-1) = L(0) \cdot \prod_{n=1}^{t} \zeta_n
+	\end{equation*}
+	
+	% takingMultiplicative Stochstic Model the log both sides...
+	\pause
+	\begin{equation*}
+		pdf(L(t)) = \frac{1}{L(t) \sigma(t) \sqrt{2\pi}} exp[-\frac{(log(L(t))-\mu(t))^2}{2\sigma^2(t)}]\
+	\end{equation*}
+	
+	\begin{equation*}
+		\mu(t) = Mean[log(L(t))] \hspace{20 pt} \sigma^2(t) = Var[log(L(t))]
+	\end{equation*}
+	
+\end{frame}
+
+\begin{frame}{Multiplicative Stochstic Model}
+	The model predicts two laws:
+	\begin{enumerate}
+		\pause
+		\item Mean gene length $\langle L \rangle$ grows exponentially through time
+		\begin{equation*}
+			\langle L(t) \rangle = L_0 \cdot exp[(\langle \zeta(t) \rangle - 1)\cdot t]
+		\end{equation*}
+		\begin{center}
+			$L_0$ : mean gene length of the Last Universal Common Ancestor (LUCA).
+		\end{center}
+		\pause
+		\item Mean of the logarithm of gene lengths $\langle log(L) \rangle$ grows linearly through time:
+		\begin{equation*}
+			\langle log(L(t)) \rangle = G_0 + \langle log(\zeta) \rangle \cdot t
+		\end{equation*}
+		\begin{center}
+			$G_0$ : mean gene log length of LUCA’s genome.
+		\end{center}
+	\end{enumerate}
+\end{frame}
+
+%slide con grafici di dati a supporto del modello?
+
+%Generalized Taylor's Law
+\begin{frame}{Generalised Taylor's Law}
+	Combinig the facts that:
+	\begin{itemize}
+		\pause
+		\item $L(t)$ follows a log normal distribution with a given mean $\langle L(t) \rangle$ and variance $\sigma^2(t)$;
+		\pause
+		\item $\langle L(t) \rangle$ increase linearly w.r.t. time;
+		\pause
+		\item $\langle log(L(t)) \rangle$ increases exponentially w.r.t. time;
+	\end{itemize}
+	
+	We end up with the expression:
+	\begin{equation*}
+		\sigma^2(t) = a \cdot \langle L(t) \rangle^\beta - \langle L(t) \rangle^2
+	\end{equation*}
+	With:
+	\begin{equation*}
+		\beta = 4-\frac{2 \langle log(\zeta) \rangle}{\langle \zeta \rangle - 1} 
+		\hspace{20 pt} a = \frac{L_0^{4-\beta}}{exp(2G_0)}
+	\end{equation*}
+\end{frame}
+
+
+\begin{frame}{Generalised Taylor's Law}
+	For values $\langle L(t) \rangle >> 1$ and $\beta > 2$ we have:
+	\begin{equation*}
+		\sigma^2(t) = a \cdot \langle L(t) \rangle^\beta \Big(1 -\frac{1}{a \langle L(t) \rangle^{\beta-2}} \Big) \sim a \langle L(t) \rangle^\beta
+	\end{equation*}
+	Since in general the variance is the difference between the second raw momwnt and the square of the first moment we have:
+	\begin{equation*}
+		a \cdot \langle L(t) \rangle^\beta - \langle L(t) \rangle^2 =  \langle L^2(t) \rangle - \langle L(t) \rangle^2
+	\end{equation*}
+	\pause
+	\centering
+	\(\Downarrow\)
+	\begin{equation*}
+		\langle L^2(t) \rangle = a \cdot \langle L(t) \rangle^\beta 
+	\end{equation*}
+\end{frame}
+
+
+
+
+
+
+\end{document}
+
+
+
