@@ -5,6 +5,8 @@
 \usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbset{colback=blue!5!white, colframe=blue!75!black}
 
 
 %import the theme and packages for the code blocks
@@ -53,181 +55,70 @@
 % Model the spreading of the disease in the society with SIS and DegreeBasedMeanField approximation
 % Model the spreading of the disease in the hospital with SIS and pair-approximated approach + interactions with society
 	
-\begin{frame}{Gene Length Distributions}
+\begin{frame}{Epidemic reservoir}
 \begin{center}
-	\pause
-	Increasing cellular complexity 
+	
+	Model the "society" as an "epidemic reservoir" 
 	
 	\pause
 	\vspace{1pt}
 	\(\Downarrow\)
 	\vspace{1pt}\\
-	More sophisticated mechanisms of gene regulation
+	Uncorrelated scale free network with degree distribution $P(k) \sim k^{-\gamma}$ 
+	
+	\pause
+	\vspace{1pt}
+	%\(\Downarrow\)
+	+
+	\vspace{1pt}\\
+	Degree based mean field approach 
 	
 	\pause
 	\vspace{1pt}
 	\(\Downarrow\)
 	\vspace{1pt}\\
-	Protein-coding gene length distributions
+	
+	\begin{tcolorbox}
+		\begin{align}
+			\frac{d}{dt} \rho_k(t) &=-\mu\rho_k(t)+\beta k (1-\rho_k(t)) \Theta(t) \\
+			\Theta(t) &= \sum_{k'} \frac{k' P(k')}{\langle k \rangle} \rho_{k'}(t)
+		\end{align}
+	\end{tcolorbox}
 	
 	
-	\begin{columns}
-		\column{0.5\textwidth}
-		\pause
-		\includegraphics[width=1.1\textwidth]{images/length_distribution.png}
-		\column{0.5\textwidth}
-		\pause	
-		\begin{align*} 
-			L_g & \sim logNormal \\ 
-			L_p & \sim  logNormal 
-		\end{align*}
-		\pause
-		\centering
-		Lognormal distributions,
-		as a consequence of the CLT, are
-		a typical outcome of multiplicative processes!
-	\end{columns}
-\end{center}	
+\end{center}
 \end{frame}
 
 
 % Model----------------------------------------------------------------------------------------------
-\begin{frame}{Multiplicative Stochastic Model}
+\begin{frame}{Epidemic reservoir}
 	
+In the limit N inf ecc.. threshold, quantities explanation
+
+\end{frame}
+
+%My model
+\begin{frame}{Second layer}
+	
+
+Small network dynamics (IBMF)
+\[
+\frac{d\rho_i}{dt} = -\mu\rho_i + \beta(1-\rho_i)
+\left(
+\sum_{j \in \partial i^{\text{loc}}} A_{ij}^{\text{loc}} \rho_j
++
+k_i^{\text{ext}} \Theta
+\right)
+\]
+
+
 \begin{enumerate}
-	\pause
-	\item We initialise $N$ genes with initial lengths $L_i(0)$, where $i = 1, 2, . . . , N$ ;
-	\pause
-	\item At each iteration of the algorithm, denoted as $s = 1, 2, . . .$, one gene $k$ is randomly selected, and its length $L_k(s - 1)$
-	is multiplied by a random number $\zeta \in [z_1 , z_2 ]$ generated from a probability density function $f_(\zeta)$. The lengths of the
-	remaining $N - 1$ genes remain unchanged: $L_i(s) = L_i(s - 1), i \neq k$;
+	\item  \(A^{\text{loc}}\) = adiacenza della rete piccola  \\
+	\item  \(k_i^{\text{ext}}\) = numero di collegamenti verso il reservoir \\  
+	\item \( \Theta \) = prevalenza media nel reservoir (da PS\&V 2001)  \\
 \end{enumerate}
 
-% time scaling: P(choose the i-th gene)	= 1/N => on average each gene is update once every N steps
-\pause
-\begin{equation*}
-	t \equiv s/N = 1,2,3,...
-\end{equation*}
-
-\pause
-\begin{equation*}
-	L(t) = \zeta_t \cdot L(t-1) = L(0) \cdot \prod_{n=1}^{t} \zeta_n
-\end{equation*}
-
-% taking the log both sides...
-\pause
-\begin{equation*}
-	pdf(L(t)) = \frac{1}{L(t) \sigma(t) \sqrt{2\pi}} exp[-\frac{(log(L(t))-\mu(t))^2}{2\sigma^2(t)}]\
-\end{equation*}
-
-\pause
-\begin{equation*}
-	\mu(t) = Mean[log(L(t))] \hspace{20 pt} \sigma^2(t) = Var[log(L(t))]
-\end{equation*}
-
 \end{frame}
-
-% mean gene length growth---------------------------------------------------------------------------
-\begin{frame}{Multiplicative Stochastic Model}
-	
-	\begin{enumerate}
-		\pause
-		\item We initialise $N$ genes with initial lengths $L_i(0)$, where $i = 1, 2, . . . , N$ ;
-		\pause
-		\item At each iteration of the algorithm, denoted as $s = 1, 2, . . .$, one gene $k$ is randomly selected, and its length $L_k(s - 1)$
-		is multiplied by a random number $\zeta \in [z_1 , z_2 ]$ generated from a probability density function $f_(\zeta)$. The lengths of the
-		remaining $N - 1$ genes remain unchanged: $L_i(s) = L_i(s - 1), i \neq k$;
-	\end{enumerate}
-	
-	% time scaling: P(choose the i-th gene)	= 1/N => on average each gene is update once every N steps
-	\pause
-	\begin{equation*}
-		t \equiv s/N = 1,2,3,...
-	\end{equation*}
-	
-	\pause
-	\begin{equation*}
-		L(t) = \zeta_t \cdot L(t-1) = L(0) \cdot \prod_{n=1}^{t} \zeta_n
-	\end{equation*}
-	
-	% takingMultiplicative Stochstic Model the log both sides...
-	\pause
-	\begin{equation*}
-		pdf(L(t)) = \frac{1}{L(t) \sigma(t) \sqrt{2\pi}} exp[-\frac{(log(L(t))-\mu(t))^2}{2\sigma^2(t)}]\
-	\end{equation*}
-	
-	\begin{equation*}
-		\mu(t) = Mean[log(L(t))] \hspace{20 pt} \sigma^2(t) = Var[log(L(t))]
-	\end{equation*}
-	
-\end{frame}
-
-\begin{frame}{Multiplicative Stochstic Model}
-	The model predicts two laws:
-	\begin{enumerate}
-		\pause
-		\item Mean gene length $\langle L \rangle$ grows exponentially through time
-		\begin{equation*}
-			\langle L(t) \rangle = L_0 \cdot exp[(\langle \zeta(t) \rangle - 1)\cdot t]
-		\end{equation*}
-		\begin{center}
-			$L_0$ : mean gene length of the Last Universal Common Ancestor (LUCA).
-		\end{center}
-		\pause
-		\item Mean of the logarithm of gene lengths $\langle log(L) \rangle$ grows linearly through time:
-		\begin{equation*}
-			\langle log(L(t)) \rangle = G_0 + \langle log(\zeta) \rangle \cdot t
-		\end{equation*}
-		\begin{center}
-			$G_0$ : mean gene log length of LUCA’s genome.
-		\end{center}
-	\end{enumerate}
-\end{frame}
-
-%slide con grafici di dati a supporto del modello?
-
-%Generalized Taylor's Law
-\begin{frame}{Generalised Taylor's Law}
-	Combinig the facts that:
-	\begin{itemize}
-		\pause
-		\item $L(t)$ follows a log normal distribution with a given mean $\langle L(t) \rangle$ and variance $\sigma^2(t)$;
-		\pause
-		\item $\langle L(t) \rangle$ increase linearly w.r.t. time;
-		\pause
-		\item $\langle log(L(t)) \rangle$ increases exponentially w.r.t. time;
-	\end{itemize}
-	
-	We end up with the expression:
-	\begin{equation*}
-		\sigma^2(t) = a \cdot \langle L(t) \rangle^\beta - \langle L(t) \rangle^2
-	\end{equation*}
-	With:
-	\begin{equation*}
-		\beta = 4-\frac{2 \langle log(\zeta) \rangle}{\langle \zeta \rangle - 1} 
-		\hspace{20 pt} a = \frac{L_0^{4-\beta}}{exp(2G_0)}
-	\end{equation*}
-\end{frame}
-
-
-\begin{frame}{Generalised Taylor's Law}
-	For values $\langle L(t) \rangle >> 1$ and $\beta > 2$ we have:
-	\begin{equation*}
-		\sigma^2(t) = a \cdot \langle L(t) \rangle^\beta \Big(1 -\frac{1}{a \langle L(t) \rangle^{\beta-2}} \Big) \sim a \langle L(t) \rangle^\beta
-	\end{equation*}
-	Since in general the variance is the difference between the second raw momwnt and the square of the first moment we have:
-	\begin{equation*}
-		a \cdot \langle L(t) \rangle^\beta - \langle L(t) \rangle^2 =  \langle L^2(t) \rangle - \langle L(t) \rangle^2
-	\end{equation*}
-	\pause
-	\centering
-	\(\Downarrow\)
-	\begin{equation*}
-		\langle L^2(t) \rangle = a \cdot \langle L(t) \rangle^\beta 
-	\end{equation*}
-\end{frame}
-
-
 
 
 

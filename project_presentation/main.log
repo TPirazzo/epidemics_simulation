@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.2.23)  19 JUN 2026 18:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.2.23)  20 JUN 2026 12:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -772,26 +772,73 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count341
 \@thisrulewidth=\dimen307
 )
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2024/01/10 version 6.2.0 text color boxes
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box76
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen308
+\pgf@nodesepend=\dimen309
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2023-11-06 v1.5v LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks48
+\verbatim@line=\toks49
+\verbatim@in@stream=\read4
+)
+(/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box77
+\tcb@upperbox=\box78
+\tcb@lowerbox=\box79
+\tcb@phantombox=\box80
+\c@tcbbreakpart=\count342
+\c@tcblayer=\count343
+\c@tcolorbox@number=\count344
+\l__tcobox_tmpa_box=\box81
+\l__tcobox_tmpa_dim=\dimen310
+\tcb@temp=\box82
+\tcb@temp=\box83
+\tcb@temp=\box84
+\tcb@temp=\box85
+)
 (./code_blocks_theme.tex
 (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
-\lst@mode=\count342
-\lst@gtempboxa=\box76
-\lst@token=\toks48
-\lst@length=\count343
-\lst@currlwidth=\dimen308
-\lst@column=\count344
-\lst@pos=\count345
-\lst@lostspace=\dimen309
-\lst@width=\dimen310
-\lst@newlines=\count346
-\lst@lineno=\count347
-\lst@maxwidth=\dimen311
+\lst@mode=\count345
+\lst@gtempboxa=\box86
+\lst@token=\toks50
+\lst@length=\count346
+\lst@currlwidth=\dimen311
+\lst@column=\count347
+\lst@pos=\count348
+\lst@lostspace=\dimen312
+\lst@width=\dimen313
+\lst@newlines=\count349
+\lst@lineno=\count350
+\lst@maxwidth=\dimen314
 
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
-\c@lstnumber=\count348
-\lst@skipnumbers=\count349
-\lst@framebox=\box77
+\c@lstnumber=\count351
+\lst@skipnumbers=\count352
+\lst@framebox=\box87
 )
 (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
 File: listings.cfg 2023/02/27 1.9 listings configuration
@@ -814,41 +861,23 @@ Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
 (/usr/share/texlive/texmf-dist/tex/latex/textpos/textpos.sty
 Package: textpos 2022/07/23 v1.10.1
 Package textpos Info: choosing support for LaTeX3 on input line 60.
-\TP@textbox=\box78
-\TPHorizModule=\dimen312
-\TPVertModule=\dimen313
-\TP@margin=\dimen314
-\TP@absmargin=\dimen315
+\TP@textbox=\box88
+\TPHorizModule=\dimen315
+\TPVertModule=\dimen316
+\TP@margin=\dimen317
+\TP@absmargin=\dimen318
 
 Grid set 16 x 16 = 22.7622pt x 17.07166pt
-\TPboxrulesize=\dimen316
-\TP@tbargs=\toks49
+\TPboxrulesize=\dimen319
+\TP@tbargs=\toks51
 ) (/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
-(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
-Package: pgf 2023-01-15 v3.1.10 (3.1.10)
-
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
-File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfnodeparttextbox=\box79
-) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
-File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
-.sty
-Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
-\pgf@nodesepstart=\dimen317
-\pgf@nodesepend=\dimen318
-)
-(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
-.sty
-Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
-)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
-\pgffor@iter=\dimen319
-\pgffor@skip=\dimen320
-\pgffor@stack=\toks50
-\pgffor@toks=\toks51
+\pgffor@iter=\dimen320
+\pgffor@skip=\dimen321
+\pgffor@stack=\toks52
+\pgffor@toks=\toks53
 ))
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
@@ -856,33 +885,33 @@ Package: tikz 2023-01-15 v3.1.10 (3.1.10)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
 .code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count350
-\pgfplotmarksize=\dimen321
+\pgf@plot@mark@count=\count353
+\pgfplotmarksize=\dimen322
 )
-\tikz@lastx=\dimen322
-\tikz@lasty=\dimen323
-\tikz@lastxsaved=\dimen324
-\tikz@lastysaved=\dimen325
-\tikz@lastmovetox=\dimen326
-\tikz@lastmovetoy=\dimen327
-\tikzleveldistance=\dimen328
-\tikzsiblingdistance=\dimen329
-\tikz@figbox=\box80
-\tikz@figbox@bg=\box81
-\tikz@tempbox=\box82
-\tikz@tempbox@bg=\box83
-\tikztreelevel=\count351
-\tikznumberofchildren=\count352
-\tikznumberofcurrentchild=\count353
-\tikz@fig@count=\count354
+\tikz@lastx=\dimen323
+\tikz@lasty=\dimen324
+\tikz@lastxsaved=\dimen325
+\tikz@lastysaved=\dimen326
+\tikz@lastmovetox=\dimen327
+\tikz@lastmovetoy=\dimen328
+\tikzleveldistance=\dimen329
+\tikzsiblingdistance=\dimen330
+\tikz@figbox=\box89
+\tikz@figbox@bg=\box90
+\tikz@tempbox=\box91
+\tikz@tempbox@bg=\box92
+\tikztreelevel=\count354
+\tikznumberofchildren=\count355
+\tikznumberofcurrentchild=\count356
+\tikz@fig@count=\count357
 
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count355
-\pgfmatrixcurrentcolumn=\count356
-\pgf@matrix@numberofcolumns=\count357
+\pgfmatrixcurrentrow=\count358
+\pgfmatrixcurrentcolumn=\count359
+\pgf@matrix@numberofcolumns=\count360
 )
-\tikz@expandcount=\count358
+\tikz@expandcount=\count361
 
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
 zlibrarytopaths.code.tex
@@ -891,44 +920,44 @@ File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
 zlibrarybackgrounds.code.tex
 File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@layerbox@background=\box84
-\pgf@layerboxsaved@background=\box85
+\pgf@layerbox@background=\box93
+\pgf@layerboxsaved@background=\box94
 )
 (/usr/share/texlive/texmf-dist/tex/latex/appendixnumberbeamer/appendixnumberbea
 mer.sty) (./beamerouterthemeUnipd.sty) (./beamerinnerthemeUnipd.sty)
 (./beamercolorthemeUnipd.sty) (./beamerfontthemeUnipd.sty))
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 2
-6.
+8.
 
 (/usr/share/texmf/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count359
-\l__pdf_internal_box=\box86
+\l__color_backend_stack_int=\count362
+\l__pdf_internal_box=\box95
 )
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -966,17 +995,17 @@ LaTeX Font Info:    ... okay on input line 26.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count360
-\scratchdimen=\dimen330
-\scratchbox=\box87
-\nofMPsegments=\count361
-\nofMParguments=\count362
-\everyMPshowfont=\toks52
-\MPscratchCnt=\count363
-\MPscratchDim=\dimen331
-\MPnumerator=\count364
-\makeMPintoPDFobject=\count365
-\everyMPtoPDFconversion=\toks53
+\scratchcounter=\count363
+\scratchdimen=\dimen331
+\scratchbox=\box96
+\nofMPsegments=\count364
+\nofMParguments=\count365
+\everyMPshowfont=\toks54
+\MPscratchCnt=\count366
+\MPscratchDim=\dimen332
+\MPnumerator=\count367
+\makeMPintoPDFobject=\count368
+\everyMPtoPDFconversion=\toks55
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -986,58 +1015,58 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 26.
+Package hyperref Info: Link coloring OFF on input line 28.
 
 (./main.out) (./main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 26.
+(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 26.
+(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 26.
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 26.
+(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 28.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 26.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 26.
+(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 26.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 26.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 26.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 26.
+(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 26.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 26.
+(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 26.
+(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 26.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 26.
+(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 26.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 26.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 26.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 26.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 26.
+(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 26.
+(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 26.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 26.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 26.
+(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 28.
 
 (/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
 -English.dict
@@ -1063,69 +1092,69 @@ Dictionary: translator-numbers-dictionary, Language: English
 ry-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-\c@lstlisting=\count366
+\c@lstlisting=\count369
  (./main.nav)
 <logo_scritta.png, id=21, 1471.4975pt x 659.46375pt>
 File: logo_scritta.png Graphic file (type png)
 <use logo_scritta.png>
-Package pdftex.def Info: logo_scritta.png  used on input line 29.
+Package pdftex.def Info: logo_scritta.png  used on input line 31.
 (pdftex.def)             Requested size: 121.87605pt x 54.62848pt.
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
-29.
+31.
  (/usr/share/texmf/tex/latex/lm/ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2
-9.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3
+1.
 
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-29.
+31.
 
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-29.
+31.
 
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 29.
+(Font)              <10.95> on input line 31.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 29.
+(Font)              <8> on input line 31.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 29.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 29.
+(Font)              <6> on input line 31.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 31.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 29.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 31.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 29.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 31.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 29.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 31.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 29.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 31.
 <dipGG.jpeg, id=22, 359.3425pt x 141.52875pt>
 File: dipGG.jpeg Graphic file (type jpg)
 <use dipGG.jpeg>
-Package pdftex.def Info: dipGG.jpeg  used on input line 29.
+Package pdftex.def Info: dipGG.jpeg  used on input line 31.
 (pdftex.def)             Requested size: 138.70094pt x 54.62848pt.
 <logo_sfondo.jpg, id=23, 71.7882pt x 71.7882pt>
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 29.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 31.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [1
 
@@ -1134,368 +1163,70 @@ dvips/lm/lm-ec.enc} <./logo_sfondo.jpg> <./logo_scritta.png> <./dipGG.jpeg>]
 <images/question_mark.jpg, id=34, 147.4308pt x 147.4308pt>
 File: images/question_mark.jpg Graphic file (type jpg)
 <use images/question_mark.jpg>
-Package pdftex.def Info: images/question_mark.jpg  used on input line 47.
+Package pdftex.def Info: images/question_mark.jpg  used on input line 49.
 (pdftex.def)             Requested size: 122.9164pt x 122.91643pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17.28> on input line 47.
+(Font)              <17.28> on input line 49.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 47.
+(Font)              <12> on input line 49.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 47.
+(Font)              <10> on input line 49.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <17.28> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 47.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 49.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <12> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 47.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 49.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 47.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 49.
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 47.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 49.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [2
 
  <./images/question_mark.jpg>]
-<images/length_distribution.png, id=41, 657.45625pt x 576.1525pt>
-File: images/length_distribution.png Graphic file (type png)
-<use images/length_distribution.png>
-Package pdftex.def Info: images/length_distribution.png  used on input line 90.
-
-(pdftex.def)             Requested size: 169.01035pt x 148.10817pt.
-
-Overfull \hbox (15.36542pt too wide) in paragraph at lines 90--90
-[][][][]  
- []
-
-
-Overfull \vbox (2.0231pt too high) detected at line 90
- []
-
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
 Package pdftex.def Info: logo_sfondo.jpg  used on input line 90.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[3
+ [3
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc} <./images/length_distributi
-on.png>]
-File: images/length_distribution.png Graphic file (type png)
-<use images/length_distribution.png>
-Package pdftex.def Info: images/length_distribution.png  used on input line 90.
-
-(pdftex.def)             Requested size: 169.01035pt x 148.10817pt.
-
-Overfull \hbox (15.36542pt too wide) in paragraph at lines 90--90
-[][][][]  
- []
-
-
-Overfull \vbox (2.0231pt too high) detected at line 90
- []
-
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/
+dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/sha
+re/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
 Package pdftex.def Info: logo_sfondo.jpg  used on input line 90.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[4
+ [4
 
 ]
-File: images/length_distribution.png Graphic file (type png)
-<use images/length_distribution.png>
-Package pdftex.def Info: images/length_distribution.png  used on input line 90.
-
-(pdftex.def)             Requested size: 169.01035pt x 148.10817pt.
-
-Overfull \hbox (15.36542pt too wide) in paragraph at lines 90--90
-[][][][]  
- []
-
-
-Overfull \vbox (2.0231pt too high) detected at line 90
- []
-
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
 Package pdftex.def Info: logo_sfondo.jpg  used on input line 90.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[5
+ [5
 
 ]
-File: images/length_distribution.png Graphic file (type png)
-<use images/length_distribution.png>
-Package pdftex.def Info: images/length_distribution.png  used on input line 90.
-
-(pdftex.def)             Requested size: 169.01035pt x 148.10817pt.
-
-Overfull \hbox (15.36542pt too wide) in paragraph at lines 90--90
-[][][][][]  
- []
-
-
-Overfull \vbox (2.0231pt too high) detected at line 90
- []
-
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
 Package pdftex.def Info: logo_sfondo.jpg  used on input line 90.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[6
+ [6
 
 ]
-File: images/length_distribution.png Graphic file (type png)
-<use images/length_distribution.png>
-Package pdftex.def Info: images/length_distribution.png  used on input line 90.
-
-(pdftex.def)             Requested size: 169.01035pt x 148.10817pt.
-
-Overfull \hbox (15.36542pt too wide) in paragraph at lines 90--90
-[][][][][][]  
- []
-
-
-Overfull \vbox (2.0231pt too high) detected at line 90
- []
-
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 90.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 98.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[7
+ [7
 
 ]
-File: images/length_distribution.png Graphic file (type png)
-<use images/length_distribution.png>
-Package pdftex.def Info: images/length_distribution.png  used on input line 90.
-
-(pdftex.def)             Requested size: 169.01035pt x 148.10817pt.
-
-Overfull \hbox (15.36542pt too wide) in paragraph at lines 90--90
-[][][][][][]  
- []
-
-
-Overfull \vbox (2.0231pt too high) detected at line 90
- []
-
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 90.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 121.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
+
 [8
-
-]
-File: images/length_distribution.png Graphic file (type png)
-<use images/length_distribution.png>
-Package pdftex.def Info: images/length_distribution.png  used on input line 90.
-
-(pdftex.def)             Requested size: 169.01035pt x 148.10817pt.
-
-Overfull \hbox (15.36542pt too wide) in paragraph at lines 90--90
-[][][][][][]  
- []
-
-
-Overfull \vbox (2.0231pt too high) detected at line 90
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 90.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[9
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 127
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 127.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[10
-
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvip
-s/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
-Overfull \vbox (2.21227pt too high) detected at line 127
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 127.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[11
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 127
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 127.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[12
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 127
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 127.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[13
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 127
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 127.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[14
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 127
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 127.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[15
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 127
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 127.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[16
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 162
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 162.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[17
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 162
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 162.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[18
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 162
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 162.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[19
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 162
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 162.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[20
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 162
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 162.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[21
-
-]
-Overfull \vbox (2.21227pt too high) detected at line 162
- []
-
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 162.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-[22
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 184.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [23
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 184.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [24
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 184.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [25
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 209.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [26
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 209.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [27
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 209.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [28
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 209.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [29
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 227.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [30
-
-]
-File: logo_sfondo.jpg Graphic file (type jpg)
-<use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 227.
-(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [31
 
 ]
 \tf@nav=\write6
@@ -1513,16 +1244,16 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 2A9AB315F087CB13DD280307064F000D;294.
+(rerunfilecheck)             Checksum: AD6CFD99FE10915E3EF425FADE7C7FAA;171.
  ) 
 Here is how much of TeX's memory you used:
- 27566 strings out of 476171
- 533757 string characters out of 5795119
+ 29554 strings out of 476171
+ 586400 string characters out of 5795119
  1933975 words of memory out of 5000000
- 48935 multiletter control sequences out of 15000+600000
+ 50955 multiletter control sequences out of 15000+600000
  618712 words of font info for 83 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 101i,12n,107p,410b,580s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,12n,107p,410b,579s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/texmf/fonts/type1/pu
@@ -1530,11 +1261,11 @@ blic/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/sha
 re/texmf/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf/fonts/type1/public/l
 m/lmsso10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsso8.pfb></usr/share/te
 xmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lm
-sy8.pfb>
-Output written on main.pdf (31 pages, 399626 bytes).
+sy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb>
+Output written on main.pdf (8 pages, 293860 bytes).
 PDF statistics:
- 277 PDF objects out of 1000 (max. 8388607)
- 204 compressed objects within 3 object streams
- 65 named destinations out of 1000 (max. 500000)
- 84 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 146 PDF objects out of 1000 (max. 8388607)
+ 99 compressed objects within 1 object stream
+ 19 named destinations out of 1000 (max. 500000)
+ 79 words of extra memory for PDF output out of 10000 (max. 10000000)
 
