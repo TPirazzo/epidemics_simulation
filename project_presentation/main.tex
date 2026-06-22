@@ -54,7 +54,8 @@
 
 % Model the spreading of the disease in the society with SIS and DegreeBasedMeanField approximation
 % Model the spreading of the disease in the hospital with SIS and pair-approximated approach + interactions with society
-	
+
+%Epidemic spreading in scale-free networks, Romualdo Pastor-Satorras and Alessandro Vespignani
 \begin{frame}{Epidemic reservoir}
 \begin{center}
 	
@@ -93,9 +94,38 @@
 % Model----------------------------------------------------------------------------------------------
 \begin{frame}{Epidemic reservoir}
 	
-In the limit N inf ecc.. threshold, quantities explanation
+%In the limit N inf ecc.. threshold, quantities explanation
+Condition for the existance of an endenic state:
+\begin{center}
+	\[
+	\frac{\beta \langle k^2 \rangle}{\mu \langle k \rangle} \geq 1 \Rightarrow \beta_c=\frac{\mu \langle k \rangle }{\langle k^2 \rangle}
+	\]
+\end{center}
+
+\pause
+
+In the limit $N \rightarrow \infty$, for an heterogeneous network with $2 < \gamma \leq 3$ we have $\langle k \rangle \rightarrow c$ and $\langle k^2 \rangle \rightarrow \infty$ :
+\begin{center}
+	\[
+	\beta_c=\frac{\mu \langle k \rangle }{\langle k^2 \rangle} \rightarrow 0
+	\]
+\end{center}
+
+\pause
+
+We can model an "epidemic reservoir" with a big enough heterogenous network with $2 < \gamma \leq 3$.
+
 
 \end{frame}
+
+\begin{frame}{Second layer}
+\centering
+Now we want to think about another network "in contact" with the reservoir which can "exchange the disease".
+
+\includegraphics[height=0.6\textwidth]{images/model_net_example.png}
+
+\end{frame}
+
 
 %My model
 \begin{frame}{Second layer}
@@ -120,7 +150,19 @@ k_i^{\text{ext}} \Theta
 
 \end{frame}
 
+%My model
+\begin{frame}{Second layer}
+\[
+\frac{d}{dt} P_i (t) = -\mu P_i(t) + \lambda \sum_{j \in {0, 1,..., n} \atop j \neq i} A_{i,j} (1-P_i)P_j+\lambda_{ext}(1-P_i)\rho^*_{BA} k_i^ext
+\]	
 
+Pi(t) = probabilità che il nodo i sia infetto
+
+n = vicini di i nella rete piccola
+
+$\lambda_ext \rho_{BA}^*$ = termine di contagio “dal reservoir”
+	
+\end{frame}
 
 
 \end{document}
