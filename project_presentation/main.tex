@@ -145,23 +145,14 @@ k_i^{\text{ext}} \Theta
 \begin{enumerate}
 	\item  \(A^{\text{loc}}\) = adiacenza della rete piccola  \\
 	\item  \(k_i^{\text{ext}}\) = numero di collegamenti verso il reservoir \\  
-	\item \( \Theta \) = prevalenza media nel reservoir (da PS\&V 2001)  \\
+	\item \( \Theta \) = prevalenza media nel reservoir \\
 \end{enumerate}
 
 \end{frame}
 
 %My model
 \begin{frame}{Second layer}
-\[
-\frac{d}{dt} P_i (t) = -\mu P_i(t) + \lambda \sum_{j \in {0, 1,..., n} \atop j \neq i} A_{i,j} (1-P_i)P_j+\lambda_{ext}(1-P_i)\rho^*_{BA} k_i^ext
-\]	
 
-Pi(t) = probabilità che il nodo i sia infetto
-
-n = vicini di i nella rete piccola
-
-$\lambda_ext \rho_{BA}^*$ = termine di contagio “dal reservoir”
-	
 \end{frame}
 
 
