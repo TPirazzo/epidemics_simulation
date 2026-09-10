@@ -18,12 +18,12 @@ The base class contains the “physics”, while the subclass defines the “env
 
 
 class SISModel:
-    def __init__(self, beta=0.25, mu=0.08, dt=0.1, T=250,
+    def __init__(self, beta=0.25, mu=0.08, T=250,
                  theta=0.05, k_ext=1.0, seed_frac=0.10, seed=None):
         self.beta = beta
         self.mu = mu
-        self.dt = dt
         self.T = T
+        self.dt = 1/self.T
         self.theta = theta
         self.k_ext = k_ext
         self.seed_frac = seed_frac
@@ -56,32 +56,39 @@ class SISModel:
         ext = self.external_pressure(G, state, node)
         return 1.0 - np.exp(-(self.beta * (loc + ext) * self.dt))
 
-    def simulate(self, G):
+    def simulate(self, G, iterations=1):
         rng = np.random.default_rng(self.seed)
-        state = self.initialize_state(G)
         nodes = list(G.nodes())
         N = len(nodes)
+        times = np.arange(self.T)
+        prevalence_runs = []
 
-        times = []
-        prevalence = []
+        for _ in range(iterations):
+            state = self.initialize_state(G)
+            trajectory = []
 
-        for t in range(self.T):
-            new_state = state.copy()
+            for t in range(self.T):
+                new_state = state.copy()
 
-            for n in nodes:
-                if state[n] == 1:
-                    if rng.random() < self.mu * self.dt:
-                        new_state[n] = 0
-                else:
-                    p_inf = self.infection_probability(G, state, n)
-                    if rng.random() < p_inf:
-                        new_state[n] = 1
+                for n in nodes:
+                    if state[n] == 1:
+                        if rng.random() < self.mu * self.dt:
+                            new_state[n] = 0
+                    else:
+                        p_inf = self.infection_probability(G, state, n)
+                        if rng.random() < p_inf:
+                            new_state[n] = 1
 
-            state = new_state
-            times.append(t * self.dt)
-            prevalence.append(sum(state.values()) / N)
+                state = new_state
+                trajectory.append(sum(state.values()) / N)
 
-        return times, prevalence
+            prevalence_runs.append(trajectory)
+
+        arr = np.array(prevalence_runs)
+        mean_prevalence = arr.mean(axis=0)
+        std_prevalence = arr.std(axis=0)
+
+        return times, mean_prevalence, std_prevalence
 
 class GroupThetaSIS(SISModel):
     def __init__(self, theta_by_group=None, **kwargs):
