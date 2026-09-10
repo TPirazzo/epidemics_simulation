@@ -57,38 +57,62 @@ class SISModel:
         return 1.0 - np.exp(-(self.beta * (loc + ext) * self.dt))
 
     def simulate(self, G, iterations=1):
+
         rng = np.random.default_rng(self.seed)
         nodes = list(G.nodes())
         N = len(nodes)
         times = np.arange(self.T)
+
         prevalence_runs = []
+        incidence_runs = []
+        recovery_runs = []
+
 
         for _ in range(iterations):
             state = self.initialize_state(G)
-            trajectory = []
-
+            prevalence_traj = []
+            incidence_traj = []
+            recovery_traj = []
             for t in range(self.T):
                 new_state = state.copy()
+                new_infections = 0
+                new_recoveries = 0
 
                 for n in nodes:
                     if state[n] == 1:
                         if rng.random() < self.mu * self.dt:
                             new_state[n] = 0
+                            new_recoveries += 1
                     else:
                         p_inf = self.infection_probability(G, state, n)
                         if rng.random() < p_inf:
                             new_state[n] = 1
+                            new_infections += 1
 
                 state = new_state
-                trajectory.append(sum(state.values()) / N)
 
-            prevalence_runs.append(trajectory)
+                prevalence_traj.append(sum(state.values()) / N)
+                incidence_traj.append(new_infections / N)
+                recovery_traj.append(new_recoveries / N)
 
-        arr = np.array(prevalence_runs)
-        mean_prevalence = arr.mean(axis=0)
-        std_prevalence = arr.std(axis=0)
+            prevalence_runs.append(prevalence_traj)
+            incidence_runs.append(incidence_traj)
+            recovery_runs.append(recovery_traj)
 
-        return times, mean_prevalence, std_prevalence
+        prev_arr = np.array(prevalence_runs)
+        inc_arr = np.array(incidence_runs)
+        rec_arr = np.array(recovery_runs)
+
+        mean_prevalence = prev_arr.mean(axis=0)
+        std_prevalence = prev_arr.std(axis=0)
+
+        mean_incidence = inc_arr.mean(axis=0)
+        std_incidence = inc_arr.std(axis=0)
+
+        mean_recovery = rec_arr.mean(axis=0)
+        std_recovery = rec_arr.std(axis=0)
+
+        return times, mean_prevalence, std_prevalence, mean_incidence, std_incidence, mean_recovery, std_recovery
 
 class GroupThetaSIS(SISModel):
     def __init__(self, theta_by_group=None, **kwargs):
