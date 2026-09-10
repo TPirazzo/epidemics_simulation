@@ -114,17 +114,17 @@ class SISModel:
 
         return times, mean_prevalence, std_prevalence, mean_incidence, std_incidence, mean_recovery, std_recovery
 
-class GroupThetaSIS(SISModel):
-    def __init__(self, theta_by_group=None, **kwargs):
+class GroupKextSIS(SISModel):
+    def __init__(self, k_ext_by_group=None, **kwargs):
         super().__init__(**kwargs)
-        self.theta_by_group = theta_by_group or {
-            "patient": 0.0,
-            "staff": 0.5
+        self.k_ext_by_group = k_ext_by_group or {
+            "patient": 1.0,
+            "staff": 1.0
         }
 
     def external_pressure(self, G, state, node):
         group = G.nodes[node].get("group", "patient")
-        return self.k_ext * self.theta_by_group.get(group, 0.05)
+        return self.k_ext_by_group.get(group, 1.0) * self.theta
 
 """
 # example: set groups first
@@ -133,7 +133,7 @@ for n in hospital_weighted.nodes():
         "staff" if hospital_weighted.nodes[n]["status"] in ["NUR", "MED", "ADM"] else "patient"
     )
 
-model = GroupThetaSIS(
+model = GroupKextSIS(
     beta=0.25,
     mu=0.08,
     dt=0.1,
@@ -149,9 +149,8 @@ plt.plot(times, prevalence)
 plt.show()
 """
 
-import numpy as np
 
-class StatusThetaSIS:
+class StatusKextSIS:
     """
     SIS model on a weighted graph with status-dependent external pressure.
 
