@@ -3,7 +3,7 @@ import numpy as np
 """
 This code schema separates the model into:
 - shared SIS logic in SISModel
-- role-dependent external force in GroupThetaSIS
+- role-dependent external force in GroupKextSIS
 
 So, in order to implement:
 - degree-dependent pressure
@@ -13,8 +13,14 @@ So, in order to implement:
 => only override one method, not the whole simulation.
 
 The base class contains the “physics”, while the subclass defines the “environmental rule”.
-"""
 
+Epidemiological interpretation:
+- Each node represents an individual and its state is 0 (susceptible) or 1 (infected).
+- SIS dynamics assume infected individuals recover at rate mu and susceptible individuals
+  can be infected by contact with infected neighbors and by an external pressure term.
+- The local term captures within-network transmission; the external term models exposure
+  from the wider population or an external reservoir, such as a hospital context.
+"""
 
 
 class SISModel:
@@ -30,6 +36,9 @@ class SISModel:
         self.seed = seed
 
     def initialize_state(self, G):
+        # Initial condition: a small random seed of infected people is introduced.
+        # This represents the fact that the epidemic starts from a few infected cases
+        # rather than every node being simultaneously infectious.
         rng = np.random.default_rng(self.seed)
         nodes = list(G.nodes())
         N = len(nodes)
@@ -42,6 +51,9 @@ class SISModel:
         return state
 
     def local_pressure(self, G, state, node):
+        # local_pressure is the within-network transmission pressure.
+        # It sums the weighted contribution of infected neighbors, so nodes with many
+        # infected contacts are more likely to become infected.
         pressure = 0.0
         for nbr in G.neighbors(node):
             w = G[node][nbr].get("weight", 1.0)
@@ -49,11 +61,18 @@ class SISModel:
         return pressure
 
     def external_pressure(self, G, state, node):
+        # This represents the force of infection coming from outside the local network,
+        # e.g. the general population or a hospital reservoir. In the basic model it is
+        # constant in time and the same for all nodes, scaled by k_ext and theta.
         return self.k_ext * self.theta
 
     def infection_probability(self, G, state, node):
+        # The total hazard is beta * (local pressure + external pressure).
+        # This corresponds to a continuous-time SIS formulation where the infection event
+        # probability in a time step dt is given by 1 - exp(-lambda * dt).
         loc = self.local_pressure(G, state, node)
         ext = self.external_pressure(G, state, node)
+        # return self.beta * (loc + ext) * self.dt  # linear approximation
         return 1.0 - np.exp(-(self.beta * (loc + ext) * self.dt))
 
     def simulate(self, G, iterations=1):
@@ -69,6 +88,8 @@ class SISModel:
 
 
         for _ in range(iterations):
+            # Each run starts from a fresh random seeding of the epidemic, which allows
+            # us to average over different initial outbreaks and estimate robust mean trends.
             state = self.initialize_state(G)
             prevalence_traj = []
             incidence_traj = []
@@ -80,10 +101,14 @@ class SISModel:
 
                 for n in nodes:
                     if state[n] == 1:
+                        # In SIS, infected individuals can recover and return to the susceptible state.
+                        # The recovery event is a Bernoulli trial with probability mu * dt.
                         if rng.random() < self.mu * self.dt:
                             new_state[n] = 0
                             new_recoveries += 1
                     else:
+                        # Susceptible nodes become infected according to the force of infection,
+                        # which combines local contact pressure and the external pressure term.
                         p_inf = self.infection_probability(G, state, n)
                         if rng.random() < p_inf:
                             new_state[n] = 1
@@ -91,6 +116,9 @@ class SISModel:
 
                 state = new_state
 
+                # Epidemiological observables: prevalence is the fraction currently infected,
+                # while incidence and recovery quantify the newly infected and newly recovered
+                # individuals per time step.
                 prevalence_traj.append(sum(state.values()) / N)
                 incidence_traj.append(new_infections / N)
                 recovery_traj.append(new_recoveries / N)
@@ -115,6 +143,9 @@ class SISModel:
         return times, mean_prevalence, std_prevalence, mean_incidence, std_incidence, mean_recovery, std_recovery
 
 class GroupKextSIS(SISModel):
+    # This subclass keeps the same SIS transmission logic as the base model, but changes
+    # the environmental pressure depending on the individual's group.
+    # In a hospital context, patients and staff are not equally exposed to the external reservoir.
     def __init__(self, k_ext_by_group=None, **kwargs):
         super().__init__(**kwargs)
         self.k_ext_by_group = k_ext_by_group or {
@@ -123,36 +154,19 @@ class GroupKextSIS(SISModel):
         }
 
     def external_pressure(self, G, state, node):
+        # The external force is now modulated by the node's role: for example, staff may be
+        # exposed through community contacts, while patients may be more exposed in a ward.
         group = G.nodes[node].get("group", "patient")
         return self.k_ext_by_group.get(group, 1.0) * self.theta
-
-"""
-# example: set groups first
-for n in hospital_weighted.nodes():
-    hospital_weighted.nodes[n]["group"] = (
-        "staff" if hospital_weighted.nodes[n]["status"] in ["NUR", "MED", "ADM"] else "patient"
-    )
-
-model = GroupKextSIS(
-    beta=0.25,
-    mu=0.08,
-    dt=0.1,
-    T=250,
-    k_ext=1.0,
-    theta_by_group={"patient": 0.0, "staff": 0.5},
-    seed_frac=0.10,
-    seed=42
-)
-
-times, prevalence = model.simulate(hospital_weighted)
-plt.plot(times, prevalence)
-plt.show()
-"""
 
 
 class StatusKextSIS:
     """
     SIS model on a weighted graph with status-dependent external pressure.
+
+    This variant is useful when the epidemic is not only driven by contact structure, but
+    also by professional role. In the hospital interpretation, staff and patients experience
+    different exposure to the outside world or to specific care environments.
 
     The node attribute can be either:
       - "status": e.g. "PAT", "MED", "NUR", "ADM"
@@ -166,7 +180,7 @@ class StatusKextSIS:
                 else "patient"
             )
 
-        model = StatusThetaSIS(
+        model = StatusKextSIS(
             beta=0.25,
             mu=0.08,
             dt=0.1,
@@ -224,6 +238,9 @@ class StatusKextSIS:
         return pressure
 
     def status_key(self, G, node):
+        # Map a node to a category that determines its exposure rate.
+        # In the epidemiological interpretation, this is the role-dependent external forcing:
+        # patient, doctor, nurse, etc. all experience a different theta value.
         status = G.nodes[node].get("status", None)
         group = G.nodes[node].get("group", None)
 
@@ -234,16 +251,25 @@ class StatusKextSIS:
         return "default"
 
     def external_pressure(self, G, state, node):
+        # For each role, theta represents the amount of infection pressure coming from the
+        # broader environment. A patient may have low outside exposure, while a doctor or nurse
+        # can have a higher effective contact-driven pressure in a healthcare setting.
         status = self.status_key(G, node)
         theta = self.theta_by_status.get(status, self.theta_default)
         return self.k_ext * theta
 
     def infection_probability(self, G, state, node):
+        # This is the same SIS hazard as before: contagion is driven by infected neighbors and
+        # by role-specific exposure to external sources. The probability is computed in a way
+        # consistent with a small time-step continuous-time infection process.
         loc = self.local_pressure(G, state, node)
         ext = self.external_pressure(G, state, node)
         return 1.0 - np.exp(-(self.beta * (loc + ext) * self.dt))
 
     def simulate(self, G):
+        # Monte Carlo simulation of the SIS model on a weighted contact network.
+        # At each time step, we update all nodes simultaneously from the previous state,
+        # which is a standard discrete approximation of the stochastic SIS process.
         rng = np.random.default_rng(self.seed)
         nodes = list(G.nodes())
         N = len(nodes)
@@ -257,9 +283,12 @@ class StatusKextSIS:
 
             for n in nodes:
                 if state[n] == 1:
+                    # Recovery event: infected node becomes susceptible again.
                     if rng.random() < self.mu * self.dt:
                         new_state[n] = 0
                 else:
+                    # Infection event: probability is a function of local contact pressure
+                    # plus the role-specific external force.
                     p_inf = self.infection_probability(G, state, n)
                     if rng.random() < p_inf:
                         new_state[n] = 1
@@ -269,38 +298,3 @@ class StatusKextSIS:
             prevalence.append(sum(state.values()) / N)
 
         return times, prevalence
-
-"""
-for n in hospital_weighted.nodes():
-    hospital_weighted.nodes[n]["status"] = status_map.get(n, "UNK")
-    hospital_weighted.nodes[n]["group"] = (
-        "staff" if hospital_weighted.nodes[n]["status"] in ["NUR", "MED", "ADM"]
-        else "patient"
-    )
-
-model = StatusThetaSIS(
-    beta=0.25,
-    mu=0.08,
-    dt=0.1,
-    T=250,
-    theta_by_status={
-        "PAT": 0.0,
-        "MED": 0.15,
-        "NUR": 0.15,
-        "ADM": 0.05,
-        "patient": 0.0,
-        "staff": 0.10
-    },
-    k_ext=1.0,
-    seed_frac=0.10,
-    seed=42
-)
-
-times, prevalence = model.simulate(hospital_weighted)
-
-plt.plot(times, prevalence)
-plt.xlabel("Time")
-plt.ylabel("Infected fraction")
-plt.title("SIS with status-dependent external pressure")
-plt.show()
-"""
