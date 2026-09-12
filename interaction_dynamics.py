@@ -298,3 +298,86 @@ class StatusKextSIS:
             prevalence.append(sum(state.values()) / N)
 
         return times, prevalence
+
+
+def final_prevalence_heatmap(G, beta_values=None, mu_values=None, iterations=20,
+                            model_cls=SISModel, **model_kwargs):
+    """Return a 2D grid of the mean final prevalence for a beta-mu sweep.
+
+    Parameters
+    ----------
+    G : networkx.Graph
+        Contact network used in the SIS simulation.
+    beta_values : array-like, optional
+        Infection-rate values to scan along the vertical axis.
+    mu_values : array-like, optional
+        Recovery-rate values to scan along the horizontal axis.
+    iterations : int, optional
+        Number of stochastic realizations to average per parameter pair.
+    model_cls : type, optional
+        SIS model implementation to use. Defaults to SISModel.
+    **model_kwargs
+        Extra keyword arguments forwarded to the model constructor.
+
+    Returns
+    -------
+    beta_values : np.ndarray
+        The beta values used in the sweep.
+    mu_values : np.ndarray
+        The mu values used in the sweep.
+    heatmap : np.ndarray
+        Array of shape (len(beta_values), len(mu_values)) storing the mean final
+        prevalence for each parameter pair.
+    """
+    if beta_values is None:
+        beta_values = np.linspace(0.05, 0.50, 10)
+    if mu_values is None:
+        mu_values = np.linspace(0.02, 0.20, 10)
+
+    beta_values = np.asarray(beta_values, dtype=float)
+    mu_values = np.asarray(mu_values, dtype=float)
+
+    heatmap = np.zeros((len(beta_values), len(mu_values)), dtype=float)
+
+    for i, beta in enumerate(beta_values):
+        for j, mu in enumerate(mu_values):
+            model = model_cls(beta=beta, mu=mu, **model_kwargs)
+            _, mean_prevalence, _, _, _, _, _ = model.simulate(G, iterations=iterations)
+            heatmap[i, j] = mean_prevalence[-1]
+
+    return beta_values, mu_values, heatmap
+
+
+def plot_final_prevalence_heatmap(G, beta_values=None, mu_values=None, iterations=20,
+                                 model_cls=SISModel, ax=None, cmap='viridis',
+                                 **model_kwargs):
+    """Plot the final prevalence heat map for all beta-mu pairs."""
+    import matplotlib.pyplot as plt
+
+    beta_values, mu_values, heatmap = final_prevalence_heatmap(
+        G,
+        beta_values=beta_values,
+        mu_values=mu_values,
+        iterations=iterations,
+        model_cls=model_cls,
+        **model_kwargs
+    )
+
+    if ax is None:
+        _, ax = plt.subplots(figsize=(7, 5))
+
+    image = ax.imshow(
+        heatmap,
+        origin='lower',
+        cmap=cmap,
+        aspect='auto',
+        extent=[mu_values.min(), mu_values.max(), beta_values.min(), beta_values.max()],
+        interpolation='nearest'
+    )
+    ax.set_xlabel(r'$\mu$')
+    ax.set_ylabel(r'$\beta$')
+    ax.set_title('Final prevalence heat map')
+    cbar = plt.colorbar(image, ax=ax)
+    cbar.set_label('Final prevalence')
+
+    return ax, heatmap
