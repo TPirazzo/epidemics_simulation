@@ -142,6 +142,125 @@ class SISModel:
 
         return times, mean_prevalence, std_prevalence, mean_incidence, std_incidence, mean_recovery, std_recovery
 
+
+class TemporalSISModel(SISModel):
+    """SIS model on a temporal contact network.
+
+    The contact list is a DataFrame whose first column gives the time stamp of each contact.
+    For each time step, only the contacts active in the corresponding time window are kept in
+    the active graph used by the epidemic dynamics. This allows contacts to appear and disappear
+    during the simulation, as in a temporal network.
+    """
+
+    def __init__(self, beta=0.25, mu=0.08, T=250, theta=0.05, k_ext=1.0,
+                 seed_frac=0.10, seed=None, time_col='time', i_col='id-i', j_col='id-j',
+                 dt=None):
+        super().__init__(beta=beta, mu=mu, T=T, theta=theta, k_ext=k_ext,
+                         seed_frac=seed_frac, seed=seed)
+        self.time_col = time_col
+        self.i_col = i_col
+        self.j_col = j_col
+        self.dt = dt if dt is not None else 1.0
+
+    def active_graph(self, df, t):
+        if self.time_col not in df.columns:
+            raise ValueError(f"Column '{self.time_col}' not found in the dataframe.")
+        if self.i_col not in df.columns or self.j_col not in df.columns:
+            raise ValueError(f"Need columns '{self.i_col}' and '{self.j_col}' in the dataframe.")
+
+        nodes = set(df[self.i_col]).union(set(df[self.j_col]))
+        G = __import__('networkx').Graph()
+        G.add_nodes_from(nodes)
+
+        if df.empty:
+            return G
+
+        t0 = float(t)
+        t1 = t0 + self.dt
+        mask = (df[self.time_col] >= t0) & (df[self.time_col] < t1)
+        active = df.loc[mask, [self.i_col, self.j_col]].copy()
+
+        if active.empty:
+            return G
+
+        edges = active.groupby([self.i_col, self.j_col]).size().reset_index(name='weight')
+        for _, row in edges.iterrows():
+            G.add_edge(int(row[self.i_col]), int(row[self.j_col]), weight=float(row['weight']))
+
+        return G
+
+    def simulate_temporal(self, df, time_points=None, iterations=1):
+        if time_points is None:
+            if self.time_col not in df.columns:
+                raise ValueError(f"Column '{self.time_col}' not found in the dataframe.")
+            time_points = np.sort(df[self.time_col].unique())
+
+        if len(time_points) == 0:
+            raise ValueError('No time points available in the dataframe.')
+
+        if len(time_points) > 1:
+            self.dt = float(np.median(np.diff(np.asarray(time_points))))
+
+        time_points = np.asarray(time_points, dtype=float)
+        nodes = sorted(set(df[self.i_col]).union(set(df[self.j_col])))
+        N = len(nodes)
+
+        prevalence_runs = []
+        incidence_runs = []
+        recovery_runs = []
+
+        for _ in range(iterations):
+            state = {n: 0 for n in nodes}
+            rng = np.random.default_rng(self.seed)
+            infected_init = rng.choice(nodes, size=max(1, int(self.seed_frac * N)), replace=False)
+            for n in infected_init:
+                state[n] = 1
+
+            prevalence_traj = []
+            incidence_traj = []
+            recovery_traj = []
+
+            for t in time_points:
+                G_active = self.active_graph(df, t)
+                new_state = state.copy()
+                new_infections = 0
+                new_recoveries = 0
+
+                for n in nodes:
+                    if state[n] == 1:
+                        if rng.random() < self.mu * self.dt:
+                            new_state[n] = 0
+                            new_recoveries += 1
+                    else:
+                        p_inf = self.infection_probability(G_active, state, n)
+                        if rng.random() < p_inf:
+                            new_state[n] = 1
+                            new_infections += 1
+
+                state = new_state
+                prevalence_traj.append(sum(state.values()) / N)
+                incidence_traj.append(new_infections / N)
+                recovery_traj.append(new_recoveries / N)
+
+            prevalence_runs.append(prevalence_traj)
+            incidence_runs.append(incidence_traj)
+            recovery_runs.append(recovery_traj)
+
+        prev_arr = np.array(prevalence_runs)
+        inc_arr = np.array(incidence_runs)
+        rec_arr = np.array(recovery_runs)
+
+        return (
+            time_points,
+            prev_arr.mean(axis=0),
+            prev_arr.std(axis=0),
+            inc_arr.mean(axis=0),
+            inc_arr.std(axis=0),
+            rec_arr.mean(axis=0),
+            rec_arr.std(axis=0),
+        )
+
+
 class GroupKextSIS(SISModel):
     # This subclass keeps the same SIS transmission logic as the base model, but changes
     # the environmental pressure depending on the individual's group.
