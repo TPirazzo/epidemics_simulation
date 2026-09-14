@@ -24,12 +24,12 @@ Epidemiological interpretation:
 
 
 class SISModel:
-    def __init__(self, beta=0.25, mu=0.08, T=250,
-                 theta=0.05, k_ext=1.0, seed_frac=0.10, seed=None):
+    def __init__(self, beta=0.25, mu=0.08, T=250, dt=1,
+                 theta=0.05, k_ext=1.0, seed_frac=0.01, seed=None):
         self.beta = beta
         self.mu = mu
         self.T = T
-        self.dt = 1/self.T
+        self.dt = dt
         self.theta = theta
         self.k_ext = k_ext
         self.seed_frac = seed_frac
@@ -43,12 +43,70 @@ class SISModel:
         nodes = list(G.nodes())
         N = len(nodes)
 
+        # Set the states of all the nodes == 0 => susceptible
         state = {n: 0 for n in nodes}
-        infected_init = rng.choice(nodes, size=max(1, int(self.seed_frac * N)), replace=False)
+
+        # Comupute the number of number to infect
+        k_0 = max(1, int(self.seed_frac * N))
+
+        # Draw randomly the nodes to set as infected and change their state from 0 to 1
+        infected_init = rng.choice(nodes, size=k_0, replace=False)
         for n in infected_init:
             state[n] = 1
 
         return state
+
+    def initialize_state_by_status(self, G, attribute, status):
+        # Initial condition: a small random seed of infected people is introduced
+        # choosing the nodes among them that have the same status
+        # Idea: the status of the node is correlated with the probability to be infected ad t=0
+        rng = np.random.default_rng(self.seed)
+        nodes = list(G.nodes())
+        N = len(nodes)
+
+        # Set the states of all the nodes == 0 => susceptible
+        state = {n: 0 for n in nodes}
+
+        # Sample only from the nodes with attribute == status
+        eligible = [n for n in nodes if G.nodes[n].get(attribute) == status]
+        if len(eligible) == 0:
+                    raise ValueError(f"Nessun nodo con attributo {attribute}={status}")
+
+        # Number of initial infected nodes
+        k_0 = max(1, int(self.seed_frac * len(eligible)))
+        
+        # Draw randomly the nodes from the eligibles in order to set as infected and change their state from 0 to 1
+        infected_init = rng.choice(eligible, size=k_0, replace=False)
+        for n in infected_init:
+            state[n] = 1
+
+        return state
+    
+    # DA CONTROLLARE---------------------------------------------
+    def initialize_state_hubs(self, G, top_k=None):
+        rng = np.random.default_rng(self.seed)
+        nodes = list(G.nodes())
+
+        # Calcola la strength (somma dei pesi degli archi)
+        strength = {
+            n: sum(data["weight"] for _, _, data in G.edges(n, data=True))
+            for n in nodes
+        }
+
+        # Ordina i nodi per strength decrescente
+        hubs = sorted(nodes, key=lambda n: strength[n], reverse=True)
+
+        # Numero di infetti iniziali
+        if top_k is None:
+            top_k = max(1, int(self.seed_frac * len(nodes)))
+
+        infected_init = hubs[:top_k]
+
+        state = {n: 0 for n in nodes}
+        for n in infected_init:
+            state[n] = 1
+        return state
+
 
     def local_pressure(self, G, state, node):
         # local_pressure is the within-network transmission pressure.
@@ -75,7 +133,7 @@ class SISModel:
         # return self.beta * (loc + ext) * self.dt  # linear approximation
         return 1.0 - np.exp(-(self.beta * (loc + ext) * self.dt))
 
-    def simulate(self, G, iterations=1):
+    def simulate(self, G, seeding_by_status=False, iterations=1):
 
         rng = np.random.default_rng(self.seed)
         nodes = list(G.nodes())
@@ -90,7 +148,12 @@ class SISModel:
         for _ in range(iterations):
             # Each run starts from a fresh random seeding of the epidemic, which allows
             # us to average over different initial outbreaks and estimate robust mean trends.
-            state = self.initialize_state(G)
+
+            if seeding_by_status == True:
+                state = self.initialize_state_by_status(G)
+            else:
+                state = self.initialize_state(G)
+
             prevalence_traj = []
             incidence_traj = []
             recovery_traj = []
@@ -193,7 +256,7 @@ class StatusKextSIS:
 
         times, prevalence = model.simulate(hospital_weighted)
     """
-    def __init__(self, beta=0.25, mu=0.08, dt=0.1, T=250,
+    def __init__(self, beta=0.25, mu=0.08, dt=1, T=100,
                  theta_by_status=None, theta_default=0.05,
                  k_ext=1.0, seed_frac=0.10, seed=None):
         self.beta = beta
