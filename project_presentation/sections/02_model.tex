@@ -3,6 +3,8 @@
 % Model the spreading of the disease in the society with SIS and DegreeBasedMeanField approximation
 % Model the spreading of the disease in the hospital with SIS and pair-approximated approach + interactions with society
 
+
+
 \begin{frame}{Epidemic reservoir}
 \begin{center}
 
@@ -67,9 +69,9 @@ Now we want to think about another network "in contact" with the reservoir which
 
 \end{frame}
 
-\begin{frame}{Second layer}
+\begin{frame}{Implemented model}
 
-Small network dynamics (IBMF)
+
 \[
 \frac{d\rho_i}{dt} = -\mu\rho_i + \beta(1-\rho_i)
 \left(
@@ -85,4 +87,21 @@ k_i^{\text{ext}} \Theta
     \item $\Theta$ = average prevalence in the reservoir \\
 \end{enumerate}
 
+In the weighted network the adjacency matrix becomes:
+\[
+W_{ij} = w_{ij} \;\text{mean \#contacts between $i$ e $j$ in $4$ days }
+\]
+
+ 
+
 \end{frame}
+
+
+\begin{frame}{Uniform $k\_ext$}
+	Graphs
+\end{frame}
+
+\begin{frame}{$k_{ext}^{group}$}
+	Graphs
+\end{frame}
+

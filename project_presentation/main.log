@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.7.18)  11 SEP 2026 11:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.7.18)  15 SEP 2026 13:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1094,7 +1094,7 @@ Dictionary: translator-theorem-dictionary, Language: English
 )
 \c@lstlisting=\count369
  (./main.nav)
-<logo_scritta.png, id=21, 1471.4975pt x 659.46375pt>
+<logo_scritta.png, id=25, 1471.4975pt x 659.46375pt>
 File: logo_scritta.png Graphic file (type png)
 <use logo_scritta.png>
 Package pdftex.def Info: logo_scritta.png  used on input line 28.
@@ -1146,12 +1146,12 @@ LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
 (Font)              Font shape `T1/lmss/m/sl' tried instead on input line 28.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
 (Font)              Font shape `T1/lmss/m/sl' tried instead on input line 28.
-<dipGG.jpeg, id=22, 359.3425pt x 141.52875pt>
+<dipGG.jpeg, id=26, 359.3425pt x 141.52875pt>
 File: dipGG.jpeg Graphic file (type jpg)
 <use dipGG.jpeg>
 Package pdftex.def Info: dipGG.jpeg  used on input line 28.
 (pdftex.def)             Requested size: 138.70094pt x 54.62848pt.
-<logo_sfondo.jpg, id=23, 71.7882pt x 71.7882pt>
+<logo_sfondo.jpg, id=27, 71.7882pt x 71.7882pt>
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
 Package pdftex.def Info: logo_sfondo.jpg  used on input line 28.
@@ -1161,11 +1161,6 @@ Package pdftex.def Info: logo_sfondo.jpg  used on input line 28.
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-ec.enc} <./logo_sfondo.jpg> <./logo_scritta.png> <./dipGG.jpeg>]
 (./sections/01_introduction.tex
-<images/question_mark.jpg, id=34, 147.4308pt x 147.4308pt>
-File: images/question_mark.jpg Graphic file (type jpg)
-<use images/question_mark.jpg>
-Package pdftex.def Info: images/question_mark.jpg  used on input line 15.
-(pdftex.def)             Requested size: 122.9164pt x 122.91643pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <17.28> on input line 15.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -1184,126 +1179,157 @@ Package pdftex.def Info: logo_sfondo.jpg  used on input line 15.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [2
 
- <./images/question_mark.jpg>])
-(./sections/02_model.tex
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 36.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 15.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [3
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/
-dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/sha
-re/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 36.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 15.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [4
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 36.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 15.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-
-[5
+ [5
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 36.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 19.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [6
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 60.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 23.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [7
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 60.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 32.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [8
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 60.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 36.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [9
 
 ]
-<images/model_net_example.png, id=86, 238.491pt x 237.0456pt>
-File: images/model_net_example.png Graphic file (type png)
-<use images/model_net_example.png>
-Package pdftex.def Info: images/model_net_example.png  used on input line 68.
-(pdftex.def)             Requested size: 185.50911pt x 184.3758pt.
+<images/question_mark.jpg, id=80, 147.4308pt x 147.4308pt>
+File: images/question_mark.jpg Graphic file (type jpg)
+<use images/question_mark.jpg>
+Package pdftex.def Info: images/question_mark.jpg  used on input line 57.
+(pdftex.def)             Requested size: 122.9164pt x 122.91643pt.
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 68.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 57.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [10
 
- <./images/model_net_example.png>]
+ <./images/question_mark.jpg>])
+(./sections/02_model.tex
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 88.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 38.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [11
 
-])
-(./sections/03_simulation.tex
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvip
+s/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 16.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 38.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [12
 
 ]
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 36
-.
- (/usr/share/texmf/tex/latex/lm/t1lmr.fd
-File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 36.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 38.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
-
-[13
+ [13
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 51.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 38.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [14
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 68.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 62.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [15
 
 ]
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
-Package pdftex.def Info: logo_sfondo.jpg  used on input line 82.
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 62.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
  [16
+
+]
+File: logo_sfondo.jpg Graphic file (type jpg)
+<use logo_sfondo.jpg>
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 62.
+(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
+ [17
+
+]
+<images/model_net_example.png, id=131, 238.491pt x 237.0456pt>
+File: images/model_net_example.png Graphic file (type png)
+<use images/model_net_example.png>
+Package pdftex.def Info: images/model_net_example.png  used on input line 70.
+(pdftex.def)             Requested size: 185.50911pt x 184.3758pt.
+File: logo_sfondo.jpg Graphic file (type jpg)
+<use logo_sfondo.jpg>
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 70.
+(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
+ [18
+
+ <./images/model_net_example.png>]
+File: logo_sfondo.jpg Graphic file (type jpg)
+<use logo_sfondo.jpg>
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 97.
+(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
+ [19
+
+]
+File: logo_sfondo.jpg Graphic file (type jpg)
+<use logo_sfondo.jpg>
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 102.
+(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
+ [20
+
+]
+File: logo_sfondo.jpg Graphic file (type jpg)
+<use logo_sfondo.jpg>
+Package pdftex.def Info: logo_sfondo.jpg  used on input line 106.
+(pdftex.def)             Requested size: 170.71652pt x 170.732pt.
+ [21
 
 ]) (./sections/04_conclusion.tex
 File: logo_sfondo.jpg Graphic file (type jpg)
 <use logo_sfondo.jpg>
 Package pdftex.def Info: logo_sfondo.jpg  used on input line 12.
 (pdftex.def)             Requested size: 170.71652pt x 170.732pt.
- [17
+ [22
 
 ])
 \tf@nav=\write6
@@ -1320,37 +1346,31 @@ Package pdftex.def Info: logo_sfondo.jpg  used on input line 12.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: AD6CFD99FE10915E3EF425FADE7C7FAA;171
-(rerunfilecheck)             After:  93CB0D3E9D38D42394E578DFD5241EF5;352.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 6778E4699E2F67524EC6BB3E090571B1;264.
  ) 
 Here is how much of TeX's memory you used:
- 29674 strings out of 476098
- 589026 string characters out of 5793537
+ 29653 strings out of 476098
+ 588170 string characters out of 5793537
  1933975 words of memory out of 5000000
- 51041 multiletter control sequences out of 15000+600000
- 636686 words of font info for 89 fonts, out of 8000000 for 9000
+ 51018 multiletter control sequences out of 15000+600000
+ 628079 words of font info for 90 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 101i,12n,107p,410b,579s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,12n,107p,410b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></us
-r/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/publ
-ic/lm/lmss10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></usr/share
-/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/public/lm
-/lmss8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsso10.pfb></usr/share/texm
-f/fonts/type1/public/lm/lmsso8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy
-10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/font
-s/type1/public/lm/lmsy8.pfb>
-Output written on main.pdf (17 pages, 728975 bytes).
+r/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/texmf/fonts/type1/pu
+blic/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/sha
+re/texmf/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf/fonts/type1/public/l
+m/lmsso10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsso12.pfb></usr/share/t
+exmf/fonts/type1/public/lm/lmsso17.pfb></usr/share/texmf/fonts/type1/public/lm/
+lmsso8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf
+/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.
+pfb>
+Output written on main.pdf (22 pages, 744360 bytes).
 PDF statistics:
- 211 PDF objects out of 1000 (max. 8388607)
- 149 compressed objects within 2 object streams
- 39 named destinations out of 1000 (max. 500000)
- 84 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 242 PDF objects out of 1000 (max. 8388607)
+ 174 compressed objects within 2 object streams
+ 48 named destinations out of 1000 (max. 500000)
+ 92 words of extra memory for PDF output out of 10000 (max. 10000000)
 
