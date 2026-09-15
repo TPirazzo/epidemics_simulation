@@ -25,7 +25,9 @@ Epidemiological interpretation:
 
 class SISModel:
     def __init__(self, beta=0.25, mu=0.08, T=250, dt=1,
-                 theta=0.05, k_ext=1.0, seed_frac=0.01, seed=None):
+                 theta=0.05, k_ext=1.0, seed_frac=0.01, 
+                 seeding_type=0, seeding_attribute="group", 
+                 seeding_att_value="staff" ,seed=None):
         self.beta = beta
         self.mu = mu
         self.T = T
@@ -33,8 +35,11 @@ class SISModel:
         self.theta = theta
         self.k_ext = k_ext
         self.seed_frac = seed_frac
-        self.seed = seed
-
+        self.seeding_type = seeding_type
+        self.seeding_attribute = seeding_attribute
+        self.seeding_att_value = seeding_att_value
+        self.seed = seed      
+            
     def initialize_state(self, G):
         # Initial condition: a small random seed of infected people is introduced.
         # This represents the fact that the epidemic starts from a few infected cases
@@ -56,7 +61,7 @@ class SISModel:
 
         return state
 
-    def initialize_state_by_status(self, G, attribute, status):
+    def initialize_state_group(self, G):
         # Initial condition: a small random seed of infected people is introduced
         # choosing the nodes among them that have the same status
         # Idea: the status of the node is correlated with the probability to be infected ad t=0
@@ -67,10 +72,10 @@ class SISModel:
         # Set the states of all the nodes == 0 => susceptible
         state = {n: 0 for n in nodes}
 
-        # Sample only from the nodes with attribute == status
-        eligible = [n for n in nodes if G.nodes[n].get(attribute) == status]
+        # Sample only from the nodes with seeding_attribute == status
+        eligible = [n for n in nodes if G.nodes[n].get(self.seeding_attribute) == self.seeding_att_value]
         if len(eligible) == 0:
-                    raise ValueError(f"Nessun nodo con attributo {attribute}={status}")
+                    raise ValueError(f"Nessun nodo con attributo {self.seeding_attribute}={self.seeding_att_value}")
 
         # Number of initial infected nodes
         k_0 = max(1, int(self.seed_frac * len(eligible)))
@@ -133,7 +138,7 @@ class SISModel:
         # return self.beta * (loc + ext) * self.dt  # linear approximation
         return 1.0 - np.exp(-(self.beta * (loc + ext) * self.dt))
 
-    def simulate(self, G, seeding_by_status=False, iterations=1):
+    def simulate(self, G, iterations=1):
 
         rng = np.random.default_rng(self.seed)
         nodes = list(G.nodes())
@@ -149,14 +154,17 @@ class SISModel:
             # Each run starts from a fresh random seeding of the epidemic, which allows
             # us to average over different initial outbreaks and estimate robust mean trends.
 
-            if seeding_by_status == True:
-                state = self.initialize_state_by_status(G)
-            else:
+            if self.seeding_type == 0:
                 state = self.initialize_state(G)
+            elif self.seeding_type == 1:
+                state = self.initialize_state_group(G)
+            elif self.seeding_type == 2:
+                state = self.initialize_state_hubs(G)
 
             prevalence_traj = []
             incidence_traj = []
             recovery_traj = []
+
             for t in range(self.T):
                 new_state = state.copy()
                 new_infections = 0
@@ -203,11 +211,11 @@ class SISModel:
         mean_recovery = rec_arr.mean(axis=0)
         std_recovery = rec_arr.std(axis=0)
 
-        return times, mean_prevalence, std_prevalence, mean_incidence, std_incidence, mean_recovery, std_recovery
+        return times, mean_prevalence, std_prevalence, mean_incidence, std_incidence, mean_recovery, std_recovery, state
 
 class GroupKextSIS(SISModel):
     # This subclass keeps the same SIS transmission logic as the base model, but changes
-    # the environmental pressure depending on the individual's group.
+    # the number of connections depending on the individual's group.
     # In a hospital context, patients and staff are not equally exposed to the external reservoir.
     def __init__(self, k_ext_by_group=None, **kwargs):
         super().__init__(**kwargs)
@@ -223,6 +231,8 @@ class GroupKextSIS(SISModel):
         return self.k_ext_by_group.get(group, 1.0) * self.theta
 
 
+
+# Da qui in poi non dovrebbe servirmi il codice-----------------------------------------------------------------------------------------------
 class StatusKextSIS:
     """
     SIS model on a weighted graph with status-dependent external pressure.

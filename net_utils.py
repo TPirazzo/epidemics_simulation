@@ -2,6 +2,7 @@ import math
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
+import seaborn as sns
 
 def analyzeNet(G):
     N = G.number_of_nodes()
@@ -67,3 +68,29 @@ def analyzeNet(G):
     plt.tight_layout()
     plt.show()
 
+def count_IS_by_group(G, state, group_name="patient"):
+
+    counts={
+        "I_patient": 0,
+        "I_staff": 0,
+        "S_patient": 0,
+        "S_staff": 0,
+        "tot_staff": 0,
+        "tot_patient": 0
+    }
+
+    for n in G.nodes():
+        if G.nodes[n].get("group") == group_name:
+            counts["tot_patient"] += 1
+            if state[n] == 1:
+                counts["I_patient"] += 1
+            else:
+                counts["S_patient"] += 1
+        else:
+            counts["tot_staff"] += 1
+            if state[n] ==1:
+                counts["I_staff"] += 1
+            else:
+                counts["I_staff"] += 1   
+            
+    return counts
