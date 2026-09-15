@@ -87,7 +87,7 @@ class SISModel:
 
         return state
     
-    # DA CONTROLLARE---------------------------------------------
+    
     def initialize_state_hubs(self, G, top_k=None):
         rng = np.random.default_rng(self.seed)
         nodes = list(G.nodes())

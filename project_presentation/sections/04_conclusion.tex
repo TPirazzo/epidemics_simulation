@@ -1,12 +1,20 @@
 \section{Conclusion}
 
 \begin{frame}{Main take-away}
-The notebook shows that the epidemic dynamics are shaped by two main mechanisms:
 
 \begin{enumerate}
-    \item local transmission through the contact network,
-    \item external forcing from the reservoir or role-specific exposure.
+    \item How the fraction of initial infected nodes influences the spreading of a disease in the network?
+    \pause
+    	\begin{itemize}
+    		\item Since the considered network has a strong hubs structure, the way we choose to set the initial fraction of infected nodes matters.
+    		\item In the practical case of an hospital, if the disease is injected from the hospital's personal, this fact can lead to worst results in terms of spreading of the disease. 
+    	\end{itemize}
+    \item How the simulation dynamic changes adding the interaction with an external environment?\newline
+    We can observe changes in the evolution of the epidemics for both the conditions:
+    	\begin{itemize}
+    		\item Sweep over $\Theta$ with homogenous $k_{ext}$ below and above $\beta_c$
+    		\item Changing $k_{ext}^{staff}$ with constant $\Theta$ below and above $\beta_c$ 
+    	\end{itemize}
 \end{enumerate}
 
-Together, these terms determine whether the outbreak fades out or reaches a sustained endemic regime.
 \end{frame}

@@ -14,33 +14,81 @@
 	Being able to answer these question could be very useful if the network we are considering is describing the interaction within a hospital...think about it...
 \end{frame}
 
-\begin{frame}{The hospital network}
-	Describe the network
+\begin{frame}{\Large{Hospital ward dynamic contact network}}
+	This dataset contains the temporal network of contacts between patients, patients and health-care workers (HCWs) and among HCWs in a hospital ward in Lyon, France, from Monday, December 6, 2010 at 1:00 pm to Friday, December 10, 2010 at 2:00 pm. 
+	
+	\begin{itemize}
+		\pause
+		\item 46 HCWs and 29 patients;
+		\pause
+		\item tab-separated list of active contacts during 20-second intervals of the data collection;
+		\pause
+		\item statuses = [NUR, MED, ADM, PAT]
+	\end{itemize}
+	
 \end{frame}
 
 \begin{frame}{Internal spreading and criticality}
-	Grafico dello sweep su beta
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/weighted_degree.png}
+		%\caption{La mia caption descrittiva}
+	\end{figure}
+\end{frame}
+
+
+\begin{frame}{Internal spreading and criticality}
+\[
+SIS \ model, \qquad
+\beta_c = \frac{\mu}{\lambda_{max}^W} \simeq 3,74 \times 10^{-4}
+\]
+
+\begin{figure}
+\centering
+\includegraphics[width=1\textwidth]{images/beta_sweep.png}
+%\caption{La mia caption descrittiva}
+\end{figure}
+	
 \end{frame}
 
 
 \begin{frame}{Initial fraction of infected nodes}
+	We implemented three different ways to randomly choose the infected nodes at time 
+	$t=0$:
 	\begin{itemize}
-		\item random
-		\item by group
-		\item hub
+		\item Random selection
+		\item By group (patient and staff)
+		\item Hubs
 	\end{itemize}
 \end{frame}
 
 \begin{frame}{Comparing results}
-	Graphs
+	\begin{figure}
+		\centering
+		\includegraphics[width=1\textwidth]{images/heatmap_0.png}
+		%\caption{La mia caption descrittiva}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Comparing results}
+	\begin{figure}
+		\centering
+		\includegraphics[width=1\textwidth]{images/heatmap_1.png}
+		%\caption{La mia caption descrittiva}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{Comparing results}
+	\begin{figure}
+		\centering
+		\includegraphics[width=1\textwidth]{images/heatmap_2.png}
+		%\caption{La mia caption descrittiva}
+	\end{figure}
 \end{frame}
 
 
-
-
-
-
-\begin{frame}{Model idea for the external environment}
+\begin{frame}{External environment}
+	\pause
     \begin{center}
         \emph{How to model epidemics spreading on different communities represented by partially connected networks?}
     \end{center}
