@@ -8,154 +8,28 @@
 \usepackage{tcolorbox}
 \tcbset{colback=blue!5!white, colframe=blue!75!black}
 
-
-%import the theme and packages for the code blocks
+% import the theme and packages for the code blocks
 \input{code_blocks_theme.tex}
 
 % Use Unipd as theme, with options:
 % - pageofpages: define the separation symbol of the footer page of pages (e.g.: of, di, /, default: of)
-% - logo: position another logo near the Unipd logo in the title page (e.g. department logo), passing the second logo path as option 
+% - logo: position another logo near the Unipd logo in the title page (e.g. department logo), passing the second logo path as option
 % Use the environment lastframe to add the endframe text
 \usetheme[pageofpages=of]{Unipd}
 
 \title{Modeling epidemic spreading \\ on multy-layer networks\\}
 \subtitle{Project presentation}
 \author[]{Pirazzo Tommaso}
-
 \date{\today}
-
 
 \begin{document}
 
 % Make the title page
 \frame{\titlepage}
 
-%--------------------------------------------------------------- project part
-\section{Introduction}
-
-\begin{frame}{Model idea}
-	\begin{center}
-		\emph{How to model epidemics spreading on different communities represented by partially connected networks?}  
-	\end{center}
-	
-	
-	\begin{columns} 
-		\column{0.5\textwidth} 
-			\centering
-			\includegraphics[width=0.8\textwidth]{images/question_mark.jpg}
-		\column{0.5\textwidth} 	
-		EXAMPLE: hospitalized people and all the other people in the society. How the spreading of a disease in the common population affect the spreading of the same disease in the hospital?
-		\end{columns}	
-\end{frame}
-
-
-%----------------------------------------------------------------------------------------------------
-\section{Model}
-
-% Model the spreading of the disease in the society with SIS and DegreeBasedMeanField approximation
-% Model the spreading of the disease in the hospital with SIS and pair-approximated approach + interactions with society
-
-%Epidemic spreading in scale-free networks, Romualdo Pastor-Satorras and Alessandro Vespignani
-\begin{frame}{Epidemic reservoir}
-\begin{center}
-	
-	Model the "society" as an "epidemic reservoir" 
-	
-	\pause
-	\vspace{1pt}
-	\(\Downarrow\)
-	\vspace{1pt}\\
-	Uncorrelated scale free network with degree distribution $P(k) \sim k^{-\gamma}$ 
-	
-	\pause
-	\vspace{1pt}
-	%\(\Downarrow\)
-	+
-	\vspace{1pt}\\
-	Degree based mean field approach 
-	
-	\pause
-	\vspace{1pt}
-	\(\Downarrow\)
-	\vspace{1pt}\\
-	
-	\begin{tcolorbox}
-		\begin{align}
-			\frac{d}{dt} \rho_k(t) &=-\mu\rho_k(t)+\beta k (1-\rho_k(t)) \Theta(t) \\
-			\Theta(t) &= \sum_{k'} \frac{k' P(k')}{\langle k \rangle} \rho_{k'}(t)
-		\end{align}
-	\end{tcolorbox}
-	
-	
-\end{center}
-\end{frame}
-
-
-% Model----------------------------------------------------------------------------------------------
-\begin{frame}{Epidemic reservoir}
-	
-%In the limit N inf ecc.. threshold, quantities explanation
-Condition for the existance of an endenic state:
-\begin{center}
-	\[
-	\frac{\beta \langle k^2 \rangle}{\mu \langle k \rangle} \geq 1 \Rightarrow \beta_c=\frac{\mu \langle k \rangle }{\langle k^2 \rangle}
-	\]
-\end{center}
-
-\pause
-
-In the limit $N \rightarrow \infty$, for an heterogeneous network with $2 < \gamma \leq 3$ we have $\langle k \rangle \rightarrow c$ and $\langle k^2 \rangle \rightarrow \infty$ :
-\begin{center}
-	\[
-	\beta_c=\frac{\mu \langle k \rangle }{\langle k^2 \rangle} \rightarrow 0
-	\]
-\end{center}
-
-\pause
-
-We can model an "epidemic reservoir" with a big enough heterogenous network with $2 < \gamma \leq 3$.
-
-
-\end{frame}
-
-\begin{frame}{Second layer}
-\centering
-Now we want to think about another network "in contact" with the reservoir which can "exchange the disease".
-
-\includegraphics[height=0.6\textwidth]{images/model_net_example.png}
-
-\end{frame}
-
-
-%My model
-\begin{frame}{Second layer}
-	
-
-Small network dynamics (IBMF)
-\[
-\frac{d\rho_i}{dt} = -\mu\rho_i + \beta(1-\rho_i)
-\left(
-\sum_{j \in \partial i^{\text{loc}}} A_{ij}^{\text{loc}} \rho_j
-+
-k_i^{\text{ext}} \Theta
-\right)
-\]
-
-
-\begin{enumerate}
-	\item  \(A^{\text{loc}}\) = adiacenza della rete piccola  \\
-	\item  \(k_i^{\text{ext}}\) = numero di collegamenti verso il reservoir \\  
-	\item \( \Theta \) = prevalenza media nel reservoir \\
-\end{enumerate}
-
-\end{frame}
-
-%My model
-\begin{frame}{Second layer}
-
-\end{frame}
+\input{sections/01_introduction}
+\input{sections/02_model}
+%\input{sections/03_simulation}
+\input{sections/04_conclusion}
 
 \end{document}
-
-
-

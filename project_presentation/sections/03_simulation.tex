@@ -1,0 +1,82 @@
+\section{Simulation}
+
+\begin{frame}{From contact data to the simulation}
+The notebook starts from the hospital interaction data and turns it into a weighted graph.
+\begin{itemize}
+    \item each node is an individual,
+    \item each edge is a contact between two individuals,
+    \item edge weight represents the number of observed contacts,
+    \item node attributes encode status and group (PAT, NUR, MED, ADM, patient, staff).
+\end{itemize}
+
+This weighted network is the substrate on which the SIS dynamics evolve.
+
+% TODO: insert the hospital contact network or weighted graph image
+% e.g. \includegraphics[width=0.8\textwidth]{images/...png}
+\end{frame}
+
+\begin{frame}{SIS dynamics used in the notebook}
+The local epidemic pressure on a node depends on the infection state of its neighbors and on a role-dependent external force.
+\[
+\frac{d\rho_i}{dt} = -\mu \rho_i + \beta (1-\rho_i)
+\left(
+\sum_{j \in \partial i} A_{ij}\rho_j + k_i^{\mathrm{ext}}\Theta_{\mathrm{role}(i)}
+\right)
+\]
+
+where:
+\begin{itemize}
+    \item $A_{ij}$ is the weighted contact matrix,
+    \item $\rho_j$ is the infection status of neighbor $j$,
+    \item $k_i^{\mathrm{ext}}$ is the effective coupling to the external reservoir,
+    \item $\Theta_{\mathrm{role}(i)}$ is the source of infection pressure associated with the node type.
+\end{itemize}
+
+% TODO: insert a schematic figure with local contacts plus external reservoir
+\end{frame}
+
+\begin{frame}{Notebook experiments}
+The notebook studies how epidemic behavior changes under different assumptions.
+
+\begin{itemize}
+    \item vary the transmission rate $\beta$ at fixed recovery $\mu$,
+    \item vary the external forcing $\theta$ to model different reservoir pressure levels,
+    \item compare the homogeneous model with the status-dependent model.
+\end{itemize}
+
+These experiments are designed to identify when the epidemic fades out and when it becomes endemic.
+
+% TODO: insert plot of prevalence over time for different $\beta$
+% TODO: insert plot of prevalence over time for different $\theta$
+\end{frame}
+
+\begin{frame}{Role-dependent exposure}
+In the hospital interpretation, patients and staff do not experience the same external pressure.
+
+\begin{center}
+\begin{tcolorbox}
+\[
+\Theta_i = \Theta_{\mathrm{status}(i)}
+\]
+\end{tcolorbox}
+\end{center}
+
+This matches the project idea that a patient may be more isolated from the general population, while health-care workers can have a different effective exposure to the outside world.
+
+% TODO: insert comparison plot between homogeneous and status-dependent cases
+% e.g. prevalence curves grouped by role or by patient/staff separation
+\end{frame}
+
+\begin{frame}{What the model is showing}
+The notebook highlights two essential mechanisms:
+
+\begin{enumerate}
+    \item local transmission through the contact network,
+    \item environmental forcing from the reservoir and from role-specific exposure.
+\end{enumerate}
+
+The balance between these terms determines the time evolution of prevalence, incidence and recovery.
+
+% TODO: insert the final summary plot from the notebook
+% e.g. mean prevalence / incidence / recovery curves for the relevant model
+\end{frame}
